@@ -1,0 +1,25 @@
+Correctifs DATA-01 / DATA-02 — 2 novembre 2026
+
+Commande depuis backend-Vina :
+venv/Scripts/python.exe -m unittest discover -s tests
+
+Résultat : 175 tests en 45,032 secondes, OK (166 régressions de sécurité + 9 nouveaux tests).
+
+Dates : aller-retour POST/GET/PUT/liste avec ISO, JJ/MM/AAAA, JJ-MM-AAAA,
+texte français, horodatage avec fuseau, valeur vide/null et limite 100 caractères.
+Rejet HTTP 422 des nombres/objets/listes et des textes >100 caractères.
+Omission des dates au PUT : valeurs existantes conservées.
+Types ORM comparés aux trois opérations VARCHAR(100) de l'upgrade existant.
+
+Évaluations : corrections successives avec même id de critère, ajout/retrait,
+vidage/réintroduction, doublons refusés sans modification persistée,
+grille complète corrigée et validée, contenu validé non modifiable,
+validation incomplète refusée sans persistance des modifications.
+
+Requêtes HTTP ASGI, vrais JWT, SQLite en mémoire avec clés étrangères.
+Exécution hors sandbox nécessaire aux sockets internes asyncio sous Windows.
+Aucune connexion à la base réelle, aucune migration appliquée ou modifiée.
+Ce contrôle ne remplace pas une validation sur le PostgreSQL de déploiement.
+
+OpenAPI, API.md, CONTRATS.md et DONNEES.md régénérés pour ce nouvel état.
+VERIFICATION.txt décrit l'audit initial et sa reproduction avant correction.

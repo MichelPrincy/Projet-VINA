@@ -1,0 +1,36 @@
+IA / rapports / alertes — 2 novembre 2026
+
+Commande : venv/Scripts/python.exe -m unittest discover -s tests
+Résultat final : 200 tests en 19,744 secondes, OK.
+
+Les 175 tests précédents restent passants. Les nouveaux tests couvrent notamment :
+- configuration Grok/NVIDIA/custom et enveloppe Chat Completions ;
+- erreurs fournisseur nettoyées, absence de clé, limites de contexte et de demandes ;
+- absence d'écriture métier à la génération, validation propriétaire, correction
+  humaine, application unique, rollback et nouvelle vérification du périmètre ;
+- phases/tâches/sous-tâches, évaluation en brouillon à six critères, risques, KPI,
+  cadre logique et recommandations ;
+- sources inconnues/chiffres narratifs refusés, notes de réunion, portefeuille cloisonné ;
+- relecture/validation/publication, rapports validés immuables, exports DOCX/PDF/MD ;
+- déduplication, acquittement, résolution d'alertes, cible décroissante et dates libres ;
+- arrêt de l'ordonnanceur avec FastAPI et confidentialité des compteurs d'usage.
+
+Tests HTTP ASGI : fournisseur simulé, SQLite en mémoire, aucune requête IA payante.
+Les tests asyncio Windows ont été exécutés hors bac à sable pour leurs sockets internes.
+
+PostgreSQL local : révision initiale e1a7d3c94b20 ; migration vers f2b9a74d6801
+appliquée avec succès. Présence de ai_generations et des nouvelles colonnes alerte
+vérifiée via l'inspecteur SQLAlchemy.
+Scénario réel PostgreSQL exécuté dans une transaction de test annulée : enregistrement
+d'une proposition, application plan/phase/tâche/sous-tâche, date VARCHAR conservée,
+correction de critère avec identifiant stable. Aucune ligne de test conservée.
+
+Bibliothèques installées dans le venv et déclarées : python-docx 1.2.0, reportlab 4.5.1.
+87 opérations HTTP (accueil compris), 1 WebSocket ; inventaire AST/OpenAPI concordants.
+Syntaxe Python et diff --check vérifiés.
+
+Variables IA ajoutées à .env et .env.example sans affichage ni remplacement de secrets.
+Le frontend n'a pas été consulté ou modifié.
+Fournisseur réel non testé : la clé n'est pas encore fournie par l'utilisateur.
+Lire ../IA.md pour la configuration et les limites (jobs en processus, notifications
+internes, pas de calcul financier fictif, compatibilité Chat Completions nécessaire).

@@ -1,0 +1,27 @@
+VINA — 2 novembre 2026 — chat assistant
+
+Suite backend complète : 221 tests, OK (unittest discover -s tests -q).
+Après ajout des métadonnées de conversation/auteur : 8 tests conversationnels
+relancés, OK. Source fournisseur simulée, SQLite temporaire.
+
+PostgreSQL : script tests.verify_ai_actions_postgres réussi avec réponse kind=chat,
+aperçu sans écriture, créations/modifications/suppressions, audit et état appliqué
+dans le contexte conversationnel. Transaction externe annulée ; absence des lignes
+de vérification confirmée. Aucun appel IA payant.
+
+Frontend : npm run check réussi (TypeScript + build Vite).
+Modules AiChat et AiStudio chargés à la demande ; fichier initial environ 498 kB
+minifié et 130 kB gzip, sans avertissement de dépassement du seuil de 500 kB.
+
+Suite navigateur complète : 29 passants, 1 ignoré (souris sur profil mobile).
+Après derniers ajustements du défilement, de l'auteur et du clavier : scénario
+conversation relancé sur ordinateur et mobile, 2 passants. Teste aussi Entrée,
+Maj+Entrée, amorces sans envoi automatique et titre de la dernière réponse visible.
+Les actions et rapports ont également conservé leurs vérifications d'application
+et de validation. API simulée, aucun utilisateur ou projet réel modifié.
+
+Captures examinées : chat sombre et clair sur ordinateur/mobile, y compris saisie
+fixe en bas et réponses structurées. Pas d'audit complet WCAG ni de vérification
+avec un clavier virtuel réel. Le fournisseur réel n'a pas été retesté dans ce lot.
+
+Voir ../IA-CHAT.md et vina-front/docs/CHAT-IA.md.

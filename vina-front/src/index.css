@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Couleurs sémantiques : les composants partagent la même hiérarchie de surfaces. */
+@theme inline {
+  --color-vina-canvas: var(--vina-canvas);
+  --color-vina-surface: var(--vina-surface);
+  --color-vina-raised: var(--vina-raised);
+  --color-vina-inset: var(--vina-inset);
+  --color-vina-border: var(--vina-border);
+  --color-vina-input: var(--vina-input);
+  --color-vina-text: var(--vina-text);
+  --color-vina-body: var(--vina-body);
+  --color-vina-muted: var(--vina-muted);
+  --color-vina-link: var(--vina-link);
+  --color-vina-gold: var(--vina-gold);
+}
+:root {
+  color-scheme: light;
+  --vina-canvas: #f8fafc;
+  --vina-surface: #ffffff;
+  --vina-raised: #f1f5f9;
+  --vina-inset: #f8fafc;
+  --vina-border: #e2e8f0;
+  --vina-input: #ffffff;
+  --vina-text: #0f172a;
+  --vina-body: #334155;
+  --vina-muted: #64748b;
+  --vina-link: #2563eb;
+  --vina-gold: #a16207;
+  --vina-focus: #3b82f6;
+}
+.dark {
+  color-scheme: dark;
+  --vina-canvas: #0b1220;
+  --vina-surface: #132034;
+  --vina-raised: #1b2c44;
+  --vina-inset: #0e192a;
+  --vina-border: #2c3e57;
+  --vina-input: #101c2e;
+  --vina-text: #e9eff8;
+  --vina-body: #c5d1e2;
+  --vina-muted: #9bacc3;
+  --vina-link: #a8c5ff;
+  --vina-gold: #e7c687;
+  --vina-focus: #87afff;
+  /* Compatibilité avec les composants existants et les blocs imbriqués. */
+  --color-slate-950: #0b1220;
+  --color-slate-900: #132034;
+  --color-slate-800: #1b2c44;
+  --color-slate-700: #354963;
+  --color-slate-600: #8297b2;
+  --color-slate-500: #94a7c0;
+  --color-slate-400: #a4b5cc;
+  --color-slate-300: #c0cede;
+  --color-slate-200: #d5dfec;
+  --color-slate-100: #e9eff8;
+  --color-blue-600: #416bdc;
+  --color-blue-700: #355bc2;
+  --color-sky-300: #a8c5ff;
+  --color-sky-400: #92baff;
+  --color-amber-300: #f0d59f;
+  --color-amber-400: #e7c687;
+}
+
+.dark .vina-screen, .dark .vina-app {
+  background-color: var(--vina-canvas);
+  background-image: radial-gradient(ellipse 90% 32rem at 50% 0%, #2847751c, transparent 75%);
+  color: var(--vina-text);
+}
+.dark .vina-topbar {
+  background: linear-gradient(120deg, #17263be8, #101b2de8);
+  border-color: var(--vina-border);
+  box-shadow: 0 1px 0 #ffffff04, 0 6px 20px #03081214;
+}
+.dark .vina-sidebar {
+  background: linear-gradient(180deg, #111e31, var(--vina-canvas));
+  border-color: var(--vina-border);
+}
+.dark .vina-project-card {
+  background: linear-gradient(145deg, #182940, var(--vina-surface) 65%);
+  border-color: var(--vina-border);
+  box-shadow: 0 4px 18px #03081224, inset 0 1px 0 #ffffff05;
+}
+.dark .vina-project-card:hover { border-color: #638ac080; box-shadow: 0 8px 26px #03081238; }
+.dark .vina-dialog-enter {
+  background: linear-gradient(155deg, #1b2c44, var(--vina-surface) 55%);
+  border-color: #3a506c;
+  box-shadow: 0 24px 80px #02071070, inset 0 1px 0 #ffffff08;
+}
+.dark .vina-toast-enter { box-shadow: 0 10px 32px #02071055; }
+.dark .vina-app :is([aria-label='Atelier IA'],[aria-label='Rapports assistés'],[aria-label='Alertes du projet']) > :is(form,article),
+.dark .vina-app :is([aria-label='Atelier IA'],[aria-label='Rapports assistés']) > div > :is(article,aside > button) {
+  background-color: var(--vina-surface);
+}
+.dark .vina-app :where(input, textarea, select):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='button']) {
+  background-color: var(--vina-input);
+  border-color: #38506d;
+  color: var(--vina-text);
+}
+.dark .vina-app :where(input, textarea)::placeholder { color: #8da2bd; opacity: 1; }
+.dark .vina-app :where(input, textarea, select):focus {
+  border-color: var(--vina-focus);
+  box-shadow: 0 0 0 3px #87afff14;
+}
+.dark .vina-app :where(input, textarea, select):focus-visible {
+  outline: 2px solid var(--vina-focus); outline-offset: 2px;
+}
+.dark .vina-app :where(input[type='checkbox'], input[type='radio']) { accent-color: #759aef; }
+.dark .vina-app :where(input,textarea):-webkit-autofill {
+  -webkit-text-fill-color: var(--vina-text);
+  box-shadow: 0 0 0 1000px var(--vina-input) inset;
+  caret-color: var(--vina-text);
+}
+.dark .vina-app .border:not([class*='border-']) { border-color: var(--vina-border); }
+/* Quelques contrôles historiques n'avaient pas de variante de texte sombre. */
+.dark .vina-app :is(.text-blue-600,.text-blue-700,.text-blue-800):not([class*='dark:text-']) { color: var(--vina-link); }
+.dark .vina-app :is(.text-amber-600,.text-amber-700):not([class*='dark:text-']) { color: var(--vina-gold); }
+.dark .vina-app :is(.text-rose-600,.text-rose-700,.text-red-600):not([class*='dark:text-']) { color: #f4a8b7; }
+.dark .vina-app :is(.text-emerald-600,.text-emerald-700):not([class*='dark:text-']) { color: #8ad8b9; }
+
+/* ------------------------------------------------------------------ */
+/* Thème de la page d'accueil FORMA-IA (couleurs, animations)          */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-brand-navy: #0B1F4D;
+  --color-brand-darkNavy: #06132F;
+  --color-brand-gold: #D4AF37;
+  --color-brand-goldDark: #B88A1A;
+  --color-brand-goldLight: #F3E5AB;
+  --color-brand-accent: #38BDF8;
+  --color-brand-neutralGray: #5D5D5D;
+
+  --animate-float-slow: floatSlow 6s ease-in-out infinite;
+  --animate-float-med: floatMed 4.5s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-spin-slow: rotateDisc 24s linear infinite;
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes floatMed {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  @keyframes rotateDisc {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Finitions VINA : conserver la palette, limiter les mouvements aux zones utiles. */
+body { margin: 0; }
+.vina-app {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.vina-app :where(button, a, [role='button']) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+.vina-app :where(input, textarea, select) {
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.vina-app :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--vina-focus);
+  outline-offset: 3px;
+}
+.vina-app :where(input, textarea, select):focus-visible { outline-offset: 1px; }
+.vina-app button:disabled { cursor: not-allowed; }
+.vina-app :where([data-kanban-scroll], .vina-scroll) {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+  overscroll-behavior-x: contain;
+}
+.dark .vina-app :where([data-kanban-scroll], .vina-scroll) { scrollbar-color: #475569 transparent; }
+.vina-app :where([data-kanban-scroll], .vina-scroll)::-webkit-scrollbar { width: 6px; height: 6px; }
+.vina-app :where([data-kanban-scroll], .vina-scroll)::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+.dark .vina-app :where([data-kanban-scroll], .vina-scroll)::-webkit-scrollbar-thumb { background: #475569; }
+.vina-page-enter { animation: vina-page-in 180ms ease-out both; }
+.vina-dialog-enter { animation: vina-dialog-in 180ms cubic-bezier(.16,1,.3,1) both; }
+.vina-toast-enter { animation: vina-toast-in 180ms ease-out both; }
+.vina-project-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important; }
+.vina-thinking-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: vina-thinking 1.2s ease-in-out infinite; }
+.vina-thinking-dot:nth-child(2) { animation-delay: 140ms; }
+.vina-thinking-dot:nth-child(3) { animation-delay: 280ms; }
+@keyframes vina-thinking { 0%, 70%, 100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
+@media (hover: hover) and (pointer: fine) {
+  .vina-project-card:hover { transform: translateY(-2px); }
+}
+.vina-is-dragging, .vina-is-dragging * { cursor: grabbing !important; user-select: none !important; }
+@keyframes vina-page-in { from { opacity: .45; } to { opacity: 1; } }
+@keyframes vina-dialog-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes vina-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vina-app *, .vina-app *::before, .vina-app *::after, .vina-toast-enter, .vina-dialog-enter {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vina-project-card:hover { transform: none; }
+}
+
+/* Typographie propre à la landing (n'affecte pas le tableau de bord) */
+.forma-landing {
+  font-family: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: #FFFFFF;
+  color: #1F2937;
+  overflow-x: hidden;
+}
+
+.forma-landing .text-gold-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 50%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.forma-landing .text-gold-solid-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #B88A1A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.forma-landing .border-gold-glow {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+}
+
+.forma-landing .nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.forma-landing .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #D4AF37;
+  transition: width 0.3s ease;
+}
+.forma-landing .nav-link:hover::after {
+  width: 100%;
+}
+
+.forma-landing .grid-bg-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 77, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 77, 0.05) 1px, transparent 1px);
+}

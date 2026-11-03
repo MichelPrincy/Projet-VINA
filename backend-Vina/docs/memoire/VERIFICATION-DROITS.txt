@@ -1,0 +1,38 @@
+VINA — Droits par projet — 2 novembre 2026
+
+Backend : venv/Scripts/python.exe -m unittest discover -s tests -q
+327 tests réussis, dont 240 cas HTTP couvrant 40 opérations avec créateur,
+administrateur délégué, éditeur, lecteur, non-membre et utilisateur anonyme.
+Les requêtes refusées sont vérifiées sans mutation de la base de test.
+
+Autres cas : attribution réservée aux admins, immutabilité du créateur,
+rétrogradation avec même JWT, refus interprojets, invitation acceptée avec le droit
+attribué, rejeu sans restauration d'ancien droit, révocation des invitations d'un
+admin rétrogradé, lot IA mixte refusé, droits WebSocket relus avant écriture et
+destinataire exclu avant diffusion. Lecture des alertes vérifiée sans écriture.
+
+Frontend : npm run check — TypeScript et build Vite réussis.
+npm run test:e2e -- --reporter=line : 53 réussis, 1 ignoré (souris sur mobile).
+Nouveau parcours sous-tâche : 2 réussis supplémentaires (desktop et mobile).
+Soit 55 parcours distincts réussis sur 56 cas, sans fournisseur IA ni e-mail réel.
+Les parcours couvrent les droits visibles, invitations avec privilège, édition des
+droits d'un membre accepté, droit d'une invitation en attente, application IA par
+éditeur, ainsi que création/renommage/suppression d'une sous-tâche.
+
+PostgreSQL local :
+- tests.verify_privileges_postgres : upgrade, reprise des anciens membres comme
+  éditeurs, downgrade, délégation admin, invitation lecteur et rétrogradation vérifiés
+  dans une transaction annulée avant application de la migration.
+- alembic upgrade head : migration b8e620d4f731 appliquée.
+- alembic current : b8e620d4f731 (head).
+- tests.verify_privileges_postgres relancé après migration : réussi, données annulées.
+- tests.verify_mail_postgres : inscription, questionnaire et acceptation réussis,
+  transaction externe annulée.
+- tests.verify_ai_actions_postgres : aperçu sans écriture et CRUD atomique réussis,
+  transaction externe annulée.
+
+Limites : pas d'envoi Gmail ni d'appel IA externe effectués. Les contrôles navigateur
+utilisent une API simulée ; les règles serveur sont vérifiées séparément par les
+requêtes ASGI et PostgreSQL. Une interface déjà ouverte doit relire le projet pour
+actualiser ses boutons après une modification distante des droits ; l'API refuse
+immédiatement les actions devenues interdites.

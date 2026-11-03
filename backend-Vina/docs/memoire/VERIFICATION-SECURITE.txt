@@ -1,0 +1,29 @@
+Correctifs SEC-01 / SEC-02 — 2 novembre 2026
+
+Commande depuis backend-Vina :
+venv/Scripts/python.exe -m unittest discover -s tests
+
+Résultat : 166 tests, 37,137 secondes, OK.
+
+40 opérations auparavant non cloisonnées, chacune exercée par un propriétaire,
+un membre, un non-membre et sans token (160 cas).
+Les requêtes refusées sont vérifiées sans modification des données.
+6 tests complémentaires : liste de tâches filtrée, références interprojets,
+ressources inexistantes, administrateur sans passe-droit projet, ancienne clé JWT,
+configurations JWT absente/courte/de démonstration refusées au démarrage.
+
+Requêtes HTTP ASGI, vrais JWT, base SQLite éphémère avec clés étrangères.
+L'environnement de test impose DATABASE_URL et JWT_SECRET_KEY de test avant import.
+Aucune connexion à PostgreSQL, aucune migration, aucun changement au frontend.
+L'exécution a nécessité la sortie du bac à sable : sous Windows, asyncio utilise
+une paire de sockets locale interne dont la création restait bloquée dans le sandbox.
+Aucun serveur réseau n'a été lancé par les tests.
+
+OpenAPI régénéré : 72 opérations HTTP, contrats d'URL inchangés.
+Syntaxe Python et git diff --check vérifiés.
+Nouvelle clé locale générée sans affichage dans .env.local, exclusion Git vérifiée.
+Le .env déjà versionné n'a pas été modifié.
+
+Limites : pas de test sur PostgreSQL ni de redémarrage d'un serveur existant.
+La matrice de rôles métier SEC-03, les migrations et DATA-02 restent hors de ce lot.
+VERIFICATION.txt conserve les observations de l'audit initial avant correction.

@@ -1,0 +1,504 @@
+PAGE 1
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 1 / 15 
+ALTIORA PREST 
+Cabinet de conseil & formation — Antananarivo — Partenaire d'E PREST SOLUTIONS 
+CAHIER DES CHARGES 
+VINA 
+Plateforme de gestion, de suivi et d'évaluation de projets augmentée par l'IA 
+Équipe IA & Web — Stage Master ENI 2025-2026 
+Version : V1.0 
+Statut : DOCUMENT DE RÉFÉRENCE 
+Date d'émission : Juillet 2026 
+Rédigé par : ALTIORA 
+Destinataire : [À COMPLÉTER : Nom de l'étudiant] 
+  
+
+PAGE 2
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 2 / 15 
+Sommaire 
+Sommaire ............................................................................................................................................................ 2 
+1. Introduction et périmètre ............................................................................................................................... 3 
+1.1 Objet du document ................................................................................................................................... 3 
+1.2 Périmètre inclus / exclu ............................................................................................................................. 3 
+1.3 Glossaire technique ................................................................................................................................... 4 
+1.4 Documents de référence ........................................................................................................................... 4 
+2. Contexte et problématique ............................................................................................................................. 5 
+2.1 Situation actuelle ....................................................................................................................................... 5 
+2.2 Problème à résoudre ................................................................................................................................. 5 
+2.3 Bénéfices attendus .................................................................................................................................... 5 
+2.4 Facteurs clés de succès .............................................................................................................................. 5 
+3. Besoins fonctionnels (méthode MoSCoW)...................................................................................................... 7 
+3.1 MUST HAVE — Obligatoires ...................................................................................................................... 7 
+3.2 SHOULD HAVE — Importants (négociables selon avancement) ............................................................... 7 
+3.3 COULD HAVE — Souhaitables (si temps disponible) ................................................................................. 8 
+3.4 WON'T HAVE — Hors périmètre V1 (anti-scope-creep) ............................................................................ 8 
+4. Besoins non fonctionnels ................................................................................................................................ 9 
+5. Contraintes techniques ................................................................................................................................... 9 
+6. Architecture attendue ................................................................................................................................... 10 
+6.1 Vue d'ensemble ....................................................................................................................................... 10 
+6.2 Patterns de conception requis ................................................................................................................ 10 
+6.3 Interfaces et API à concevoir ................................................................................................................... 10 
+6.4 Intégrations avec l'existant ...................................................................................................................... 11 
+7. Planning technique (sprints) .......................................................................................................................... 12 
+8. Critères d'acceptance .................................................................................................................................... 12 
+9. Annexes techniques ....................................................................................................................................... 14 
+9.1 Environnement de développement recommandé .................................................................................. 14 
+9.2 Ressources et références ......................................................................................................................... 14 
+9.3 Données de test et portefeuille pilote .................................................................................................... 14 
+9.4 Modèle de rapport de bug ...................................................................................................................... 14 
+ 
+  
+
+PAGE 3
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 3 / 15 
+⚠️ INFORMATIONS À RENSEIGNER AVANT IMPRESSION 
+• Nom de l'étudiant destinataire (page de garde) 
+• TDR, jalons et livrables des projets de la promotion 2026 (constitution du portefeuille pilote) 
+• Mission client ALTIORA candidate au pilote (avec accord écrit du client) 
+• Gabarits de rapports existants (avancement, mission, évaluation) à reproduire dans la 
+plateforme 
+• Périodicité des rapports retenue pour le pilote (bimensuelle recommandée sur la durée du 
+stage) 
+ 
+1. Introduction et périmètre 
+1.1 Objet du document 
+Le présent Cahier des Charges (CDC) spécifie les besoins fonctionnels, non fonctionnels et techniques de la 
+plateforme VINA, à concevoir, développer et mettre en service par le stagiaire de l'équipe IA & Web dans le 
+cadre de son stage de Master ENI de 4 mois au sein d'ALTIORA. Il constitue le document de référence 
+contractuel entre ALTIORA et le stagiaire : tout écart de périmètre doit faire l'objet d'une validation écrite de 
+l'encadreur professionnel. 
+Ce CDC est complémentaire des Termes de Référence (TDR) du stage : le TDR cadre la mission et les attentes 
+pédagogiques ; le CDC spécifie ce qui doit être conçu et livré. 
+1.2 Périmètre inclus / exclu 
+Inclus dans la version V1 : 
+• Gestion de projet : portefeuille, projets, phases, jalons, tâches, équipe, budget projet ; 
+• Suivi (monitoring) : cadre logique, indicateurs (référence, cible, réalisé), saisies périodiques, taux 
+d'exécution physique et financier ; 
+• Évaluation : grilles selon les critères OCDE-CAD, évaluations à mi-parcours et finales, constats, 
+recommandations et leur suivi ; 
+• Assistant IA : génération assistée des plans et rapports, synthèse de comptes rendus, questions de 
+portefeuille en langage naturel (lecture seule, sourcée), alertes de dérive ; 
+• Pilote réel : portefeuille des projets de stagiaires de la promotion 2026, plus une mission client avec 
+accord ; 
+• Registre des risques, intégration budgétaire ANDRY et portail client — niveau SHOULD. 
+Exclu de la version V1 (voir CDC-3, WON'T HAVE) : 
+• Comptabilité et facturation (périmètre de l'ERP ANDRY, consommé par API) ; 
+• Gestion électronique de documents complète (versionnage avancé, signatures) ; 
+• Toute évaluation automatique de la performance des personnes ; 
+• Application mobile native. 
+
+PAGE 4
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 4 / 15 
+1.3 Glossaire technique 
+Terme Définition 
+WBS Work Breakdown Structure — décomposition hiérarchique du travail en lots et tâches. 
+Jalon Événement daté marquant la fin d'une étape majeure, associé à un ou plusieurs livrables. 
+Cadre logique Matrice reliant objectif global, objectifs spécifiques, résultats attendus et activités, chacun assorti d'indicateurs, de sources de vérification et d'hypothèses. 
+Théorie du changement Représentation des liens de causalité entre activités, résultats et impacts visés. 
+Indicateur Mesure du progrès, définie avec une valeur de référence (baseline), une cible datée et des valeurs réalisées saisies périodiquement. 
+Taux d'exécution Physique : avancement des activités et jalons ; financier : budget consommé rapporté au budget prévu. 
+Critères OCDE-CAD Les six critères d'évaluation : pertinence, cohérence, efficacité, efficience, impact, durabilité. 
+Santé projet (RAG) Statut vert / orange / rouge du projet — dans VINA, toujours calculé à partir de règles explicites et justifié par les données, jamais décrété par l'IA seule. 
+Recommandation suivie Recommandation d'évaluation dotée d'un responsable, d'une échéance et d'un statut, suivie jusqu'à clôture. 
+S&E / M&E Suivi-Évaluation / Monitoring & Evaluation. 
+Recette Phase de validation du livrable par le commanditaire selon les critères d'acceptance. 
+1.4 Documents de référence 
+• Termes de Référence — Stage Gestion de Projet, S&E & IA « VINA » — ALTIORA × ENI — V1.0 ; 
+• TDR et cahiers des charges des projets du portefeuille pilote (promotion 2026) ; 
+• Cahier des charges ANDRY (service Finance consommé en SHOULD P8) ; 
+• Référentiels de suivi-évaluation : critères OCDE-CAD, guides de cadre logique des principaux bailleurs 
+(synthèse en Sprint 0) ; 
+• Documentation Anthropic (API Claude, tool use, sorties structurées), LangChain, FastAPI, PostgreSQL ; 
+• Normes de rédaction de mémoire ENI Madagascar ; norme interne de prompting RTFCE ; convention de 
+stage tripartite. 
+  
+
+PAGE 5
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 5 / 15 
+2. Contexte et problématique 
+2.1 Situation actuelle 
+• Les missions clients, projets internes de l'écosystème et projets de stagiaires sont pilotés sur des fichiers 
+dispersés, sans vue portefeuille ni historique consolidé ; 
+• Les rapports d'avancement et comptes rendus sont rédigés manuellement, avec des formats 
+hétérogènes et un coût en temps élevé ; 
+• Le suivi-évaluation formel (cadre logique, indicateurs, évaluations OCDE-CAD) — attendu par les clients 
+institutionnels et bailleurs — n'est pas outillé ; 
+• Les dérives (jalons glissants, indicateurs en retard, budgets consommés) ne sont détectées qu'a 
+posteriori ; 
+• Aucune capitalisation : les enseignements des évaluations passées ne sont ni archivés ni réutilisés. 
+2.2 Problème à résoudre 
+Formulation professionnelle : ALTIORA a besoin d'une plateforme unique qui pilote son portefeuille de projets, 
+structure son suivi-évaluation aux standards attendus par les clients institutionnels, réduit drastiquement le 
+temps de rédaction des rapports gr âce à l'IA et détecte les dérives avant qu'elles ne coûtent — outil interne 
+d'abord, produit commercialisable ensuite. 
+Formulation académique : comment concevoir une plateforme de gestion et de suivi -évaluation de projets 
+dont l'assistant IA génère des rapports fidèles aux données saisies (zéro chiffre inventé, sources citées), répond 
+aux questions de portefeuille avec une précision supérieure à 85 %, et produit des alertes de dérive justifiées 
+par des règles explicites — sous contrainte de validation humaine de tout document sortant et d'interdiction 
+d'évaluation automatique des personnes ? 
+2.3 Bénéfices attendus 
+• Pour ALTIORA : vue portefeuille en temps réel avec santé justifiée, rapports d'avancement générés en 
+moins de 30 minutes de travail humain, mémoire d'évaluation capitalisée, crédibilité renforcée de 
+l'expertise « Gestion de projets » ; 
+• Pour les clients et bailleurs : transparence continue de l'avancement, rapports réguliers et homogènes, 
+évaluations structurées selon les critères OCDE-CAD ; 
+• Pour l'encadrement des stagiaires : jalons, livrables et rapports mensuels de toute la promotion suivis au 
+même endroit — le pilote 2026 en est la démonstration ; 
+• Pour l'offre commerciale : VINA préfigure un produit de suivi-évaluation pour ONG et projets financés, 
+segment porteur à Madagascar. 
+2.4 Facteurs clés de succès 
+• Portefeuille pilote chargé tôt (S8) : les TDR de la promotion 2026 fournissent jalons, livrables et 
+indicateurs prêts à modéliser ; 
+• Gabarits de rapports validés par la direction avant tout développement de génération ; 
+• Discipline de saisie des chefs de projet pilotes (rituel hebdomadaire) — condition de valeur des rapports 
+générés ; 
+
+PAGE 6
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 6 / 15 
+• Règles de santé projet explicites et validées (pas de boîte noire) ; 
+• Prompts versionnés selon la norme interne RTFCE ; jeu de 100 questions rejoué à chaque évolution ; 
+• Maîtrise des coûts d'API (tokens par rapport et par question) avec plafond mensuel alerté. 
+  
+
+PAGE 7
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 7 / 15 
+3. Besoins fonctionnels (méthode MoSCoW) 
+Sans les fonctionnalités MUST HAVE, le livrable est non acceptable. 
+3.1 MUST HAVE — Obligatoires 
+Réf. Module / Fonctionnalité Description 
+P1 Portefeuille & projets 
+Fiches projet (client ou interne, objectifs, dates, budget, équipe, statut) ; 
+typologie (mission client, projet interne, projet de stagiaire) ; vue portefeuille 
+consolidée avec santé de chaque projet (vert/orange/rouge) calculée par des 
+règles explicites et justifiée ; archivage et historique. 
+P2 Planification & tâches 
+Décomposition WBS (phases, lots, tâches), jalons datés avec livrables 
+associés, dépendances simples, affectations et charge ; vue kanban et vue 
+liste ; génération assistée par l'IA d'un plan initial à partir d'un brief ou d'un 
+TDR (proposition soumise à validation et éditable). 
+P3 Suivi (monitoring) 
+Cadre logique par projet (objectif global → objectifs spécifiques → résultats 
+→ activités) avec indicateurs : définition, valeur de référence, cible datée, 
+valeurs réalisées saisies périodiquement, source de vérification ; taux 
+d'exécution physique (activités, jalons) et financier (budget prévu vs 
+consommé, saisi ou alimenté par P8) ; journal des saisies. 
+P4 Rapports & comptes rendus assistés 
+Rapport d'avancement périodique généré par l'IA exclusivement à partir des 
+données saisies (avancement, indicateurs, budget, risques, faits marquants) 
+selon les gabarits validés — chaque chiffre référencé, document soumis à 
+validation avant diffusion ; synthèse de compte rendu de réunion à partir de 
+notes, validée par son auteur ; export Word/PDF à la charte. 
+P5 Évaluation 
+Grilles d'évaluation paramétrables selon les six critères OCDE-CAD 
+(pertinence, cohérence, efficacité, efficience, impact, durabilité) ; évaluations 
+à mi-parcours et finales ; constats et notation argumentée par critère ; 
+recommandations dotées d'un responsable, d'une échéance et d'un statut, 
+suivies jusqu'à clôture ; bibliothèque des enseignements réutilisable. 
+P6 Assistant IA & alertes 
+Questions de portefeuille en langage naturel (« quels jalons glissent ce mois -ci 
+? », « quels indicateurs sont sous la cible ? ») via des outils en lecture seule 
+respectant les permissions — réponses sourcées, zéro chiffre inventé ; alertes 
+automatiques justifiées : jalon en retard, indicateur en dérive par rapport à sa 
+trajectoire, consommation budgétaire anormale, rapport en retard de saisie ; 
+notification aux responsables concernés. 
+3.2 SHOULD HAVE — Importants (négociables selon avancement) 
+Réf. Fonctionnalité Description 
+P7 Risques & problèmes 
+Registre par projet : risque, probabilité, impact, plan de mitigation, 
+propriétaire ; problèmes ouverts avec escalade ; intégration à la santé projet 
+et aux rapports générés. 
+
+PAGE 8
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 8 / 15 
+Réf. Fonctionnalité Description 
+P8 Intégration ANDRY (service Finance) Consommation de l'API Finance d'ANDRY : dépenses et factures rattachées aux projets alimentent automatiquement le taux d'exécution financier — sans double saisie. 
+P9 Portail client / bailleur 
+Vue en lecture seule, par lien sécurisé, de l'avancement d'un projet (jalons, 
+indicateurs, derniers rapports validés) — transparence maîtrisée par la 
+direction. 
+3.3 COULD HAVE — Souhaitables (si temps disponible) 
+Réf. Fonctionnalité Description 
+C1 Gantt interactif Vue chronologique avec glisser-déposer des tâches et jalons. 
+C2 Formulaires de collecte terrain Questionnaires simples alimentant directement les indicateurs (enquêtes de satisfaction, données de suivi). 
+C3 Export cadre logique bailleur Exports aux formats attendus par les principaux bailleurs (matrices types).  
+C4 Bilinguisme FR/MG Interface et rapports déclinés en malgache. 
+3.4 WON'T HAVE — Hors périmètre V1 (anti-scope-creep) 
+• Facturation et comptabilité : périmètre de l'ERP ANDRY, consommé par API (P8) ; 
+• Gestion électronique de documents complète (versionnage avancé, circuits de signature) — un simple 
+rattachement de fichiers par projet suffit en V1 ; 
+• Évaluation automatique de la performance individuelle des personnes : proscrite — la santé concerne les 
+projets, jamais les individus ; 
+• Diffusion d'un rapport généré sans validation humaine explicite ; 
+• Application mobile native ; messagerie interne (les notifications passent par e-mail) ; 
+• Remplacement des plateformes officielles de reporting des bailleurs (VINA exporte, il ne s'y substitue 
+pas). 
+  
+
+PAGE 9
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 9 / 15 
+4. Besoins non fonctionnels 
+Exigence Cible mesurable 
+Fidélité des rapports 
+générés 
+100 % des valeurs chiffrées d'un rapport généré tracées vers leurs enregistrements 
+sources ; zéro écart entre rapport et données lors de la recette ; génération d'un 
+rapport d'avancement complet < 60 secondes, finalisation humaine < 30 minutes.  
+Fiabilité de l'assistant 
+Précision > 85 % sur le jeu de 100 questions de portefeuille annotées ; refus corrects 
+hors permissions > 95 % ; latence < 3 secondes ; réponses systématiquement 
+sourcées. 
+Pertinence des alertes 
+100 % des dérives du jeu de scénarios de test détectées (jalon glissé, indicateur sous 
+trajectoire, budget anormal) ; taux de fausses alertes < 10 % sur le pilote ; chaque 
+alerte justifiée par la règle et les données déclenchantes. 
+Adoption pilote Portefeuille 2026 intégralement chargé en S8 ; deux cycles de rapports réels bouclés avant la recette ; mise à jour hebdomadaire effective par les chefs de projet pilotes.  
+Performance Pages et vues portefeuille < 1 seconde pour 50 projets et 5 000 tâches ; traitements IA asynchrones avec suivi d'état. 
+Disponibilité Taux d'uptime cible : 99 % ; sauvegardes quotidiennes avec test de restauration réussi avant recette. 
+Sécurité 
+Authentification et rôles (Direction, Chef de projet, Contributeur, Lecture, Client -
+portail) ; permissions par projet ; TLS ; secrets en variables d'environnement ; journal 
+d'audit des modifications de données de suivi (une valeur d'indicateur corrigée reste 
+tracée). 
+Confidentialité Cloisonnement des missions clients ; l'assistant n'expose jamais une donnée hors des permissions de l'utilisateur ; liens de portail révocables. 
+Maintenabilité PEP 8, docstrings ; couverture de tests ≥ 70 % ; règles de santé et d'alerte en configuration versionnée ; prompts et jeux d'évaluation versionnés. 
+Coûts Suivi de la consommation de tokens par rapport et par question ; plafond mensuel alerté [budget À COMPLÉTER]. 
+5. Contraintes techniques 
+• Stack imposée par ALTIORA — Python 3.10+ ; FastAPI ; PostgreSQL ; API Claude (Anthropic) orchestrée 
+par LangChain avec sorties structurées validées par schéma ; interface web : React léger ou Streamlit 
+(arbitré en Sprint 0) avec charte bleu marine/or ; visualisations (recharts, plotly ou équivalent) ; 
+conteneurisation Docker + docker-compose ; 
+• Accès IA aux données : exclusivement via une couche d'outils en lecture seule, paramétrés et journalisés 
+— jamais de SQL libre généré par le modèle ; les générations de documents s'appuient uniquement sur 
+les données transmises explicitement ; 
+• Règles de santé et d'alerte : déclaratives, en configuration versionnée, revues par la direction — l'IA peut 
+commenter une alerte, pas en créer hors règles ; 
+
+PAGE 10
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 10 / 15 
+• Intégration ANDRY (P8) : consommation du contrat OpenAPI du service Finance, coordonnée avec 
+l'équipe ANDRY ; 
+• Versioning : Git obligatoire — branches de fonctionnalités, commits conventionnels, pull requests revues 
+avant merge ; 
+• Tests : unitaires (pytest) et d'intégration (cycle projet complet automatisé : création → plan → saisies → 
+rapport → évaluation) ; couverture ≥ 70 % ; jeux d'évaluation de l'assistant et des alertes rejoués à 
+chaque évolution ; 
+• Prompts : rédigés selon la norme interne RTFCE, externalisés et versionnés ; 
+• Confidentialité : accord signé par le stagiaire pour les données de missions clients du pilote. 
+6. Architecture attendue 
+6.1 Vue d'ensemble 
+• Interface : application web (Direction / Chef de projet / Contributeur / Lecture) — portefeuille, projet, 
+cadre logique, saisies, rapports, évaluations, assistant en panneau conversationnel ; portail client en 
+lecture seule (P9) ; 
+• Backend : API FastAPI modulaire — modules P1 à P6 en services découplés ; moteur de règles (santé, 
+alertes) ; couche IA (LangChain + Claude) isolée derrière outils en lecture seule et générateurs soumis à 
+validation ; 
+• Données : PostgreSQL — modèle du cycle projet (projet, WBS, jalons, cadre logique, indicateurs et séries 
+de valeurs, évaluations, recommandations), journal d'audit des données de suivi ; stockage des rapports 
+émis ; 
+• Infrastructure : conteneurs Docker ; reverse proxy HTTPS ; variables d'environnement ; sauvegardes 
+quotidiennes automatisées. 
+6.2 Patterns de conception requis 
+• Séparation stricte des couches (routes / services / accès aux données) et pattern Repository ; 
+• Séries temporelles d'indicateurs en append-only : une correction crée une nouvelle valeur tracée, jamais 
+d'écrasement silencieux ; 
+• Moteur de règles déclaratif (santé, alertes) évalué à chaque saisie et quotidiennement, événements 
+notifiés ; 
+• Générations IA : contexte construit côté serveur à partir des données autorisées, sorties structurées 
+validées par schéma avant insertion dans les gabarits ; 
+• Machine à états des rapports (brouillon généré → relu → validé → diffusé) et des recommandations 
+(ouverte → en cours → clôturée) ; 
+• Journalisation structurée (JSON en production) et journal d'audit séparé. 
+6.3 Interfaces et API à concevoir 
+
+PAGE 11
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 11 / 15 
+Ressource Endpoints principaux (indicatif) 
+Portefeuille CRUD /projets — GET /portefeuille (santé consolidée) — GET /projets/{id}/sante (justification) 
+Planification CRUD /projets/{id}/wbs, /jalons, /taches — POST /projets/{id}/plan/generer (assisté, brouillon) 
+Suivi CRUD /projets/{id}/cadre-logique, /indicateurs — POST /indicateurs/{id}/valeurs — GET /projets/{id}/execution 
+Rapports POST /projets/{id}/rapports/generer — POST /rapports/{id}/valider — POST /reunions/compte-rendu 
+Évaluation CRUD /projets/{id}/evaluations (grilles OCDE-CAD) — CRUD /recommandations (+ suivi de statut) 
+Assistant & alertes POST /assistant/question (lecture seule, permissions) — GET /alertes — POST /alertes/{id}/traiter 
+Portail (P9) GET /portail/{token} (lecture seule, révocable) 
+6.4 Intégrations avec l'existant 
+• Portefeuille pilote : les TDR et jalons des projets de la promotion 2026 (FORMA-IA, TALENTA, ANDRY, 
+sites web, ALTIORA STUDIO) chargés comme premiers projets ; 
+• ANDRY : consommation de l'API Finance pour le taux d'exécution financier (P8) ; 
+• Google Workspace altiora-prest.com : notifications d'alertes et de rapports à valider, archivage Drive des 
+rapports diffusés ; 
+• Site ALTIORA CONNECT : à terme, vitrine de l'offre suivi-évaluation adossée à VINA [hors périmètre V1] ; 
+• Dépôt Git et pipeline CI du partenariat. 
+  
+
+PAGE 12
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 12 / 15 
+7. Planning technique (sprints) 
+Sprint Semaines Livrable technique Critère de validation 
+Sprint 0 — 
+Setup S1–S2 
+Environnement opérationnel ; dépôt Git ; 
+synthèse méthodologique (cadre logique, 
+OCDE-CAD) validée ; inventaire du 
+portefeuille pilote ; arbitrages techniques 
+documentés 
+Choix validés par l'encadreur ; « 
+hello projet » : un projet créé avec 
+jalons et un indicateur saisi 
+Sprint 1 — 
+Conception S3–S5 
+Modèle du cycle projet ; maquettes charte 
+ALTIORA ; gabarits de rapports validés par 
+la direction ; règles de santé et d'alerte v1 ; 
+prompts RTFCE v1 ; matrice des rôles 
+Dossier de conception validé en 
+comité pilote ; gabarits signés 
+Sprint 2 — 
+Socle gestion & 
+suivi 
+S6–S8 
+Portefeuille (P1), planification (P2), suivi 
+complet (P3) ; chargement intégral du 
+portefeuille pilote 2026 
+Pilote chargé et saisi par les chefs 
+de projet ; taux d'exécution exacts 
+vérifiés manuellement 
+Sprint 3 — IA & 
+évaluation S9–S11 
+Rapports et comptes rendus assistés (P4), 
+évaluation OCDE-CAD (P5), assistant et 
+alertes (P6) ; modules SHOULD selon 
+avancement ; premier cycle de rapports 
+réels 
+Précision assistant > 85 % ; 100 % 
+des dérives du jeu de scénarios 
+détectées ; premier cycle de 
+rapports validé par la direction 
+Sprint 4 — Mise 
+en service S12–S13 
+Déploiement Docker ; deuxième cycle de 
+rapports réels ; tableaux de bord ; 
+formation des chefs de projet ; 
+documentation ; sauvegarde/restauration 
+testée 
+Recette prononcée par le comité 
+pilote ; deux cycles bouclés ; 
+critères d'acceptance satisfaits 
+8. Critères d'acceptance 
+Livrable Critères ACCEPTÉ Critères À CORRIGER 
+P1/P2 — 
+Portefeuille & 
+planification 
+Vue portefeuille exacte avec santé justifiée 
+par les règles ; plan assisté généré, éditable 
+et validé ; WBS, jalons et affectations 
+opérationnels sur le pilote 
+Santé non justifiable ; plan généré non 
+éditable ; incohérences d'avancement 
+P3 — Suivi 
+Cadres logiques du pilote modélisés ; séries 
+d'indicateurs en append-only tracées ; taux 
+d'exécution physique et financier exacts 
+(vérification manuelle en recette) 
+Valeurs écrasées sans trace ; taux erronés 
+; saisies perdues 
+P4 — Rapports 
+assistés 
+Rapport complet généré < 60 s ; 100 % des 
+chiffres tracés vers leurs sources ; 
+conformité aux gabarits validés ; diffusion 
+impossible sans validation ; export 
+Word/PDF conforme 
+Chiffre non sourcé ou faux ; écart avec le 
+gabarit ; diffusion sans validation 
+
+PAGE 13
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 13 / 15 
+Livrable Critères ACCEPTÉ Critères À CORRIGER 
+P5 — Évaluation 
+Grilles OCDE-CAD paramétrables ; une 
+évaluation complète conduite sur un projet 
+du pilote ; recommandations suivies avec 
+responsable, échéance et statut 
+Critères manquants ; recommandations 
+sans suivi ; notation sans argumentation 
+P6 — Assistant & 
+alertes 
+Précision > 85 % (jeu de 100 questions) ; 
+réponses sourcées, permissions respectées 
+(> 95 % de refus corrects) ; 100 % des 
+dérives du jeu de scénarios détectées, 
+fausses alertes < 10 % sur le pilote ; latence 
+< 3 s 
+Chiffre inventé ; fuite hors permissions ; 
+dérive non détectée ; alertes non 
+justifiées 
+Déploiement & 
+qualité 
+Uptime ≥ 99 % en recette ; deux cycles de 
+rapports réels bouclés ; 
+sauvegarde/restauration testée ; 
+couverture ≥ 70 % ; 100 % des tests 
+passants ; documentation complète 
+(technique + guide chef de projet) 
+Cycles non bouclés ; restauration échouée 
+; couverture insuffisante ; documentation 
+manquante 
+  
+
+PAGE 14
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 14 / 15 
+9. Annexes techniques 
+9.1 Environnement de développement recommandé 
+• OS : Ubuntu 22.04+ ou Windows 11 + WSL2 ; 
+• IDE : VS Code (extensions Python, Docker, GitLens) ; 
+• Python 3.10+ (venv ou poetry), Node.js 20+ si front React, PostgreSQL 15+, Docker Engine + docker-
+compose ; 
+• Outillage qualité : pytest, coverage.py, ruff, pre-commit, Playwright (parcours utilisateur clés). 
+9.2 Ressources et références 
+• Documentation API Anthropic : docs.anthropic.com (messages, tool use, sorties structurées) ; LangChain 
+: python.langchain.com ; 
+• FastAPI : fastapi.tiangolo.com ; PostgreSQL : postgresql.org/docs ; 
+• Référentiels S&E : critères d'évaluation OCDE-CAD (oecd.org), guides de cadre logique des principaux 
+bailleurs — synthèse constituée en Sprint 0 ; 
+• Norme interne de prompting : RTFCE (Rôle, Tâche, Format, Contexte, Exemples). 
+9.3 Données de test et portefeuille pilote 
+• Portefeuille pilote réel : les projets de stagiaires de la promotion 2026 (FORMA-IA, TALENTA, ANDRY, 
+EPREST ONLINE, ALTIORA CONNECT, ALTIORA STUDIO) — TDR, jalons S1–S16, livrables et indicateurs 
+déjà définis dans leurs documents de cadrage ; 
+• Une mission client ALTIORA avec accord écrit [À COMPLÉTER], pour valider le cloisonnement et le portail 
+(P9) ; 
+• Jeu synthétique : 10 projets fictifs variés (avance, retard, dépassement) avec 3 ans d'historique simulé 
+pour éprouver les règles de santé et d'alerte ; 
+• Jeu de 100 questions de portefeuille annotées (dont 20 pièges : hors permissions, données inexistantes, 
+périodes ambiguës) ; 
+• Jeu de scénarios de dérive : 15 situations (jalon glissé, indicateur sous trajectoire, budget anormal, saisie 
+manquante) devant toutes déclencher l'alerte attendue. 
+9.4 Modèle de rapport de bug 
+Champ Contenu attendu 
+Identifiant BUG-AAAA-NNN (ex. BUG-2026-086) 
+Module P1 à P9 / Assistant IA / Règles / Infrastructure / Interface 
+Sévérité Bloquant / Majeur / Mineur / Cosmétique — tout chiffre faux dans un rapport généré est Bloquant 
+Étapes de reproduction Liste numérotée précise, avec données d'entrée 
+
+PAGE 15
+CDC — VINA — ALTIORA — V1.0 — DOCUMENT DE RÉFÉRENCE 
+Cahier des Charges — VINA  —  Page 15 / 15 
+Champ Contenu attendu 
+Résultat observé / attendu Description factuelle des deux comportements 
+Environnement Version, branche Git, date 
+Pièces jointes Captures d'écran, extraits de logs (sans donnée client réelle) 
+ 

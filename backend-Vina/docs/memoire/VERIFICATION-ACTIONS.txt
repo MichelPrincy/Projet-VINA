@@ -1,0 +1,27 @@
+VINA — 2 novembre 2026 — commandes IA et thème sombre
+
+Backend : venv/Scripts/python.exe -m unittest discover -s tests -q
+Résultat final : 213 tests, OK.
+Inclut 13 tests des commandes : portée, aperçus annulés, références locales,
+créations, mises à jour, suppressions, cascades, critères stables, contraintes,
+application unique, concurrence détectée et rollback de tout le lot.
+Les 13 tests de commandes ont aussi été relancés après le dernier contrôle des
+anciennes références interprojets : OK.
+SQLite temporaire ; fournisseur simulé.
+
+PostgreSQL : venv/Scripts/python.exe -m tests.verify_ai_actions_postgres
+Aperçu sans écriture, CRUD atomique et audit vérifiés sur les données isolées
+d'une transaction externe toujours annulée. Absence des données de test vérifiée
+après rollback. Les séquences PostgreSQL peuvent avancer malgré l'annulation.
+La suppression de phase vérifie également SET NULL sur les tâches et la restauration
+de leur état ORM après annulation de l'aperçu.
+Aucun fournisseur contacté ; aucune donnée métier persistante modifiée par ce test.
+
+Frontend : npm run check — TypeScript et build Vite réussis.
+npm run test:e2e — 27 réussis, 1 ignoré (glisser souris sur profil mobile).
+Après retouches finales de l'en-tête : 4 tests ciblés commandes IA / mode sombre
+réussis sur ordinateur et mobile. API simulée, aucun compte réel modifié.
+Captures portfolio, Kanban, formulaire de tâche, Atelier IA et paramètres examinées.
+
+La qualité d'une génération du fournisseur réel n'a pas été retestée dans ce lot.
+Pas de nouvelle migration nécessaire. Redémarrage backend requis sans --reload.

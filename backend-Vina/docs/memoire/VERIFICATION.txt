@@ -1,0 +1,9 @@
+Non-membre: accès projet refusé 403
+Endpoint tâche appelé directement sans identité utilisateur: confidentiel
+Remplacement critère existant: IntegrityError (contrainte unique)
+Configuration ORM et création du schéma ORM SQLite: OK.
+OpenAPI généré: 72 opérations HTTP dont GET /; 1 WebSocket recensée par AST.
+Base SQLite éphémère exclusivement; aucune connexion à la base du projet; aucune migration appliquée.
+Appels directs des fonctions: ne constituent pas des tests HTTP complets.
+TestClient indisponible dans le venv: dépendance httpx2 manquante.
+Tentative de requête ASGI artisanale interrompue sans résultat exploitable; aucune assertion HTTP validée.

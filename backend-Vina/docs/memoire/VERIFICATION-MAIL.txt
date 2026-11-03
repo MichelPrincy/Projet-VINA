@@ -1,0 +1,29 @@
+VINA — 2 novembre 2026 — inscription, invitations, profil IA et menu
+
+Backend : unittest discover -s tests -q — 238 tests réussis.
+Après dernier filtrage des préférences dans les sources IA partageables : 17 tests
+mail/parcours/transport relancés, réussis. Aucun e-mail réel, transport simulé.
+Contrôles : création seulement après lien + questionnaire, JWT final, nouveau compte
+invité, adhésion consentie, adresse exacte, annulation, expiration, renvoi, rejeu,
+unicité normalisée, refus d'ajout direct, échec SMTP, TLS, chiffrement et profil privé.
+
+PostgreSQL : tests.verify_mail_postgres a vérifié montée/descente de migration et
+parcours complet avant application dans une transaction externe annulée ; le
+parcours a aussi été revérifié sur le schéma migré, sans données conservées.
+Migration a7d419c2e630 appliquée et confirmée head. Aucun compte de test conservé.
+Les séquences PostgreSQL peuvent avancer malgré un rollback.
+
+Frontend : npm run check — TypeScript et build Vite réussis.
+Modules des liens mail, chat et rapports chargés à l'ouverture ; fichier initial
+environ 491 kB minifié / 129 kB gzip, sans dépassement du seuil Vite.
+Suite navigateur finale : 45 passants, 1 ignoré (souris sur profil mobile).
+Menus, invitations, erreurs Gmail, inscription après navigation hors site,
+questionnaire, profil retrouvé après rechargement, comptes existant/nouveau et
+adresse incorrecte couverts sur ordinateur et mobile, avec régressions existantes.
+Polices distantes neutralisées dans ces tests pour éviter des délais réseau.
+Captures de menu, gestion d'équipe et questionnaire examinées aux deux résolutions.
+
+Gmail réel non contacté : SMTP_USERNAME et SMTP_PASSWORD restent à renseigner par
+l'utilisateur pour les mails d'inscription. URL dans FRONTEND_URL : localhost:3000.
+Autorisation personnelle pour les créateurs dont l'adresse diffère du compte SMTP
+central. Aucun secret copié ici. Clé de chiffrement dans .env.local ignoré par Git.

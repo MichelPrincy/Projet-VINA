@@ -1,0 +1,7 @@
+{
+  "version": "vina-rules-v1",
+  "late_red_days": 7,
+  "critical_risk_score": 9,
+  "probability": {"Faible": 1, "Moyenne": 2, "Forte": 3},
+  "impact": {"Bas": 1, "Moyen": 2, "Élevé": 3, "Critique": 4}
+}

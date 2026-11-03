@@ -1,0 +1,799 @@
+PAGE 1
+ALTIORA
+Cabinet de conseil & formation — Antananarivo — Partenaire d'E PREST
+SOLUTIONS
+OFFRE TECHNIQUE
+Plan de travail détaillé — Réponse aux Termes de Référence et au Cahier des
+Charges
+Projet : VINA
+Plateforme de gestion, de suivi et d'évaluation de projets augmentée par
+l'IA
+Rôle Nom / Fonction
+Présenté à ALTIORA PREST — Cabinet de conseil & formation,
+Antananarivo
+Contact ALTIORA M. RANAIVOSOA Sandamampianina — Expert IA &
+Prompt Engineering [téléphone / email à compléter]
+Direction ALTIORA Dina ANDRIAMAMPANDRY — CEO
+Stagiaire Michel Princy — Master II Génie Logiciel et Bases de
+Données, ENI Fianarantsoa
+michelprincy.dev@gmail.com ·
+github.com/MichelPrincy
+RAFANOMEZANTSOA Joany — Master II
+Administration Système et réseaux, ENI Fianarantsoa
+joanyraf617@gmail.com
+RAKOTOARISOA Tahina Fenohasoavna - Master II
+Informatique générale , ENI Fianarantsoa
+rtahina66@gmail.com
+IA non Complet
+Encadreur académique [À COMPLÉTER : nom et grade]
+ENI
+Date de soumission [À COMPLÉTER]0
+Version du document V1.1
+
+PAGE 2
+Sommaire
+Sommaire......................................................................................................................... 2
+Les cinq engagements clés de cette offre....................................................................3
+1. Compréhension du contexte et des enjeux.............................................................. 4
+1.1. Contexte général du projet....................................................................................4
+1.2. Analyse des défis et facteurs clés de succès........................................................4
+2. Périmètre du stage et matrice de conformité MoSCoW...........................................5
+2.1. MUST HAVE — obligatoires (non négociables)....................................................5
+2.2. SHOULD HAVE — importants (négociables selon avancement)......................... 6
+2.3. COULD HAVE et WON'T HAVE............................................................................6
+3. Méthodologie et approche technique........................................................................6
+3.1. Philosophie et démarche globale..........................................................................7
+3.2. Découpage en phases et sprints...........................................................................7
+3.3. Outils et environnements techniques....................................................................8
+4. Architecture technique proposée.............................................................................. 9
+4.1. Vue d'ensemble.....................................................................................................9
+4.2. Patterns de conception appliqués.........................................................................9
+4.3. Interfaces et API principales............................................................................... 10
+5. Organisation, gouvernance et équipe..................................................................... 10
+5.1. Organigramme fonctionnel proposé....................................................................10
+5.2. Profil du stagiaire proposé...................................................................................11
+6. Calendrier d'exécution et jalons...............................................................................11
+7. Matrice des risques et plans d'atténuation............................................................. 12
+8. Plan d'assurance qualité...........................................................................................13
+8.1. Référentiels appliqués.........................................................................................13
+8.2. Processus de contrôle qualité.............................................................................14
+8.3. Indicateurs de qualité et engagements non fonctionnels....................................14
+8.4. Gestion des non-conformités.............................................................................. 15
+8.5. Jeux de données et environnement de test........................................................ 15
+9. Sécurité et confidentialité......................................................................................... 15
+
+PAGE 3
+10. Conduite du changement et appropriation........................................................... 16
+10.1. Diagnostic des impacts..................................................................................... 16
+10.2. Plan de communication.....................................................................................16
+10.3. Programme de formation.................................................................................. 16
+10.4. Accompagnement............................................................................................. 17
+11. Transfert de compétences et pérennité................................................................. 17
+12. Engagements éthiques et responsabilité..............................................................17
+13. Valeur ajoutée et différenciateurs.......................................................................... 18
+14. Correspondance avec la grille d'évaluation du stage..........................................19
+15. Validation de l'offre technique et signatures........................................................ 19
+16. Annexes....................................................................................................................19
+17. Check-list de revue finale avant remise................................................................ 20
+
+PAGE 4
+Sommaire exécutif
+Le présent document constitue le rapport d'étonnement et le plan de travail détaillé
+attendus à l'issue des deux premières semaines du stage (Objectif 1 du TDR,
+livrable de fin S2). Il traduit, en une offre technique structurée, la compréhension par
+le stagiaire des Termes de Référence (TDR) et du Cahier des Charges (CDC) du
+projet VINA, et engage une méthode de travail pour les seize semaines du stage.
+VINA est la plateforme de gestion, de suivi et d'évaluation de projets augmentée par
+l'IA que le stagiaire s'engage à concevoir, développer et mettre en service au
+bénéfice d'ALTIORA, avec pour terrain de démonstration le portefeuille réel des
+projets de stagiaires de la promotion 2026.
+L'approche proposée respecte scrupuleusement le périmètre MoSCoW fixé par le
+CDC (fonctionnalités P1 à P6 obligatoires), s'appuie sur la stack technique imposée
+(Python/FastAPI, PostgreSQL, API Claude orchestrée par LangChain, interface
+React , Docker), et suit le découpage en cinq phases et cinq sprints déjà arrêté par
+ALTIORA sur seize semaines. Elle intègre dès l'origine une architecture en couches
+avec journal d'audit, une discipline de qualité (tests, couverture, sécurité), une
+conduite du changement pour l'adoption par les chefs de projet pilotes, et un cadre
+éthique strict pour l'IA : assistance, jamais décision, validation humaine systématique
+de tout document sortant.
+Les cinq engagements clés de cette offre
+● respecter le périmètre MUST HAVE et le planning en 16 semaines
+validé par ALTIORA ;
+● charger intégralement le portefeuille pilote de la promotion 2026 dès la
+fin du Sprint 2 (S8) ;
+● livrer un assistant IA fiable : précision supérieure à 85 %, réponses
+toujours sourcées, zéro chiffre inventé ;
+● boucler deux cycles réels de rapports d'avancement avant la recette (fin
+S13) ;
+● garantir en continu la validation humaine de tout document généré et
+l'absence de toute évaluation automatique des personnes.
+
+PAGE 5
+1. Compréhension du contexte et des enjeux
+1.1. Contexte général du projet
+ALTIORA (marque commerciale ALTIORA PREST) est un cabinet de conseil et de
+formation basé à Antananarivo, partenaire stratégique de la startup E PREST
+SOLUTIONS. Dirigé par Dina ANDRIAMAMPANDRY, le cabinet déploie neuf
+domaines d'expertise, dont la gestion de projets, le conseil stratégique et la
+transformation digitale.
+La gestion de projets étant l'une de ses expertises commercialisées, ALTIORA
+conduit aujourd'hui simultanément des missions clients, des projets internes et
+l'encadrement des projets de stagiaires ENI Master — sans plateforme unifiée de
+pilotage. C'est ce vide que VINA (« vision, objectif » en malgache) est appelée à
+combler : une plateforme couvrant les trois temps du cycle projet — gestion, suivi et
+évaluation — augmentée par l'IA en position d'assistant, jamais de décideur.
+Le terrain de démonstration est immédiat : le portefeuille des projets de stagiaires de
+la promotion 2026 (FORMA-IA, TALENTA, ANDRY, EPREST ONLINE, ALTIORA
+CONNECT/STUDIO) sera piloté dans VINA pendant le stage, chaque projet
+disposant déjà de son TDR, de ses jalons et de ses livrables.
+1.2. Analyse des défis et facteurs clés de succès
+À la lecture rigoureuse du TDR et du CDC, les défis majeurs suivants
+ont été identifiés, avec l'approche que le stagiaire propose d'y apporter :
+Défi identifié Approche proposée
+Pilotage aujourd'hui dispersé : Portefeuille unique dans VINA avec vue
+missions, projets internes et projets de consolidée et santé de projet
+stagiaires suivis sur des fichiers isolés, (vert/orange/rouge) calculée par des règles
+sans consolidation ni historique. explicites et justifiée par les données.
+Charge rédactionnelle élevée : Assistant IA générant les rapports à partir
+rapports d'avancement et comptes des seules données saisies (gabarits
+rendus consomment un temps validés, chiffres sourcés), finalisation
+considérable. humaine visée sous 30 minutes.
+
+PAGE 6
+Dérives (jalons, indicateurs, budget) Moteur de règles d'alerte déclaratif, évalué
+détectées trop tard, une fois qu'elles à chaque saisie et quotidiennement, avec
+coûtent. notification aux responsables concernés.
+Suivi-évaluation non outillé aux Module de suivi (cadre logique, indicateurs
+standards attendus par les clients référence/cible/réalisé) et module
+institutionnels et bailleurs (cadre d'évaluation OCDE-CAD paramétrables,
+logique, critères OCDE-CAD). natifs dans VINA.
+Adoption par les chefs de projet et les Plan de conduite du changement dédié :
+stagiaires pilotes, condition de valeur rituel hebdomadaire de saisie, guide
+des rapports générés. utilisateur, comité pilote bimensuel de
+retours d'usage.
+Passage à un produit Interface intuitive (React léger), tableaux
+commercialisable en sortie de stage. de bord clairs, VINA configuré et
+présentable à un client potentiel dès la fin
+du stage.
+Facteurs clés de succès retenus, conformément au CDC :
+● portefeuille pilote (promotion 2026) chargé tôt, dès la fin du Sprint 2
+(S8) ;
+● gabarits de rapports validés par la direction ALTIORA avant tout
+développement de la génération ;
+● discipline de saisie hebdomadaire des chefs de projet pilotes ;
+● règles de santé et d'alerte explicites, revues par la direction (pas de
+boîte noire) ;
+● prompts versionnés selon la norme interne RTFCE, rejoués sur un jeu
+de 100 questions à chaque évolution ;
+● maîtrise des coûts d'API (tokens par rapport et par question), avec
+plafond mensuel alerté ;
+● qualité et fiabilité des benchmarks IA (précision > 85 % sur 100
+questions).
+
+PAGE 7
+2. Périmètre du stage et matrice de conformité MoSCoW
+Conformément au CDC §3, le périmètre de VINA est arbitré selon la méthode
+MoSCoW. Le tableau ci-dessous engage le stagiaire sur le traitement de chaque
+exigence et sur le sprint où elle sera livrée, afin que la conformité au CDC soit
+vérifiable point par point dès la recette.
+2.1. MUST HAVE — obligatoires (non négociables)
+Réf. Module Traité Sprint de livraison
+P1 Portefeuille & projets — fiches, typologie, Oui Sprint 2 (S6–S8)
+santé vert/orange/rouge, archivage
+P2 Planification & tâches — WBS, jalons, Oui Sprint 2 (S6–S8)
+dépendances, kanban, génération assistée
+d'un plan
+P3 Suivi — cadre logique, indicateurs Oui Sprint 2 (S6–S8)
+référence/cible/réalisé, taux d'exécution
+physique et financier
+P4 Rapports & comptes rendus assistés — Oui Sprint 3 (S9–S11)
+génération sourcée, validation humaine,
+export Word/PDF
+P5 Évaluation — grilles OCDE-CAD, constats, Oui Sprint 3 (S9–S11)
+recommandations suivies
+P6 Assistant IA & alertes — questions en Oui Sprint 3 (S9–S11)
+langage naturel, alertes de dérive justifiées
+
+PAGE 8
+2.2. SHOULD HAVE — importants (négociables selon avancement)
+Réf. Fonctionnalité Position du stagiaire
+P7 Registre des risques & Tenté en Sprint 3 si le socle MUST
+problèmes HAVE est stabilisé fin S8 ; sinon reporté
+sans impact sur la recette.
+P8 Intégration ANDRY (API Conditionné à la disponibilité du contrat
+Finance) OpenAPI d'ANDRY ; coordination à
+engager dès le Sprint 0. Non bloquant
+pour la recette VINA.
+P9 Portail client / bailleur en Tenté en Sprint 4 si le temps le permet,
+lecture seule pour valider le cloisonnement des
+permissions ; sinon documenté comme
+évolution.
+2.3. COULD HAVE et WON'T HAVE
+Les fonctionnalités COULD HAVE (C1 — Gantt interactif, C2 — formulaires de
+collecte terrain, C3 — export cadre logique bailleur, C4 — bilinguisme FR/MG) ne
+seront abordées qu'en cas de marge disponible en fin de Sprint 4, sans jamais
+compromettre le planning MUST HAVE ni la qualité des livrables P1 à P6.
+Sont explicitement hors périmètre du stage, conformément au CDC §3.4 : la
+facturation et la comptabilité (relevant de l'ERP ANDRY), la gestion électronique de
+documents avancée, toute évaluation automatique de la performance individuelle
+des personnes, la diffusion d'un rapport sans validation humaine, l'application mobile
+native et la messagerie interne. Toute demande d'évolution hors de ce périmètre fera
+l'objet d'une validation écrite préalable de l'encadreur professionnel, conformément
+au principe de gestion des changements du CDC.
+
+PAGE 9
+3. Méthodologie et approche technique
+3.1. Philosophie et démarche globale
+La méthodologie proposée est hybride : un cadrage et une conception séquencés
+(Sprints 0 et 1, cohérents avec un cycle en V pour la partie modélisation,
+indispensable sur un système où le modèle du cycle projet est le cœur de
+l'application), puis une réalisation itérative (Sprints 2 à 4) permettant des
+démonstrations régulières à l'encadreur professionnel et au comité pilote. Ce choix
+est justifié par trois raisons :
+● le modèle de données (projet, cadre logique, indicateurs) doit être
+validé avant tout développement pour éviter les refontes coûteuses ;
+● le chargement précoce du portefeuille pilote (fin Sprint 2) exige un socle
+gestion & suivi stable avant d'attaquer l'IA ;
+● l'assistant IA et les alertes bénéficient d'itérations courtes, avec rejeu
+systématique des jeux de test à chaque évolution.
+Bonnes pratiques appliquées tout au long du stage :
+● point de suivi hebdomadaire avec l'encadreur professionnel, comité
+pilote bimensuel ;
+● revues de code systématiques via Pull Requests sur Git avant chaque
+intégration sur la branche principale ;
+● tests automatisés (pytest) intégrés à un pipeline CI/CD local (GitHub
+Actions) pour garantir une couverture > 70 % ;
+● documentation continue (docstrings, guide chef de projet, journal de
+bord du stage).
+
+PAGE 10
+3.2. Découpage en phases et sprints
+Le planning ci-dessous reprend et détaille, sprint par sprint, les cinq phases déjà
+arrêtées par ALTIORA (TDR §3 et CDC §7), sur seize semaines :
+Phase / Sem. Activités principales Livrables Critère de
+Sprint validation
+Ph.1 — S1–S2 Intégration, état de Rapport Validation
+Cadrage / l'art, audit des d'étonnement + écrite de
+Sprint 0 — pratiques ALTIORA, plan de travail l'encadreur
+Setup inventaire du (ce document) ; professionnel
+portefeuille pilote, environnement ; « hello
+arbitrages techniques opérationnel ; projet »
+(React) dépôt Git fonctionnel
+Ph.2 — S3–S5 Modèle du cycle Dossier de Validation en
+Conception projet, maquettes conception comité pilote
+/ Sprint 1 charte ALTIORA, validé ; gabarits
+gabarits de rapports, signés par la
+prompts RTFCE v1, direction
+matrice des rôles
+Ph.3 — S6–S8 Portefeuille (P1), Socle gestion & Taux
+Réalisation planification (P2), suivi suivi en service, d'exécution
+/ Sprint 2 complet (P3) ; pilote chargé et exacts
+— Socle chargement intégral saisi vérifiés
+du portefeuille pilote manuellemen
+2026 t
+Ph.3 — S9–S11 Rapports assistés Plateforme Précision
+Réalisation (P4), évaluation complète testée assistant > 85
+/ Sprint 3 OCDE-CAD (P5), ; premier cycle % ; 100 %
+— IA & assistant et alertes de rapports des dérives
+évaluation (P6) ; modules validé détectées
+SHOULD selon
+
+PAGE 11
+avancement ; premier
+cycle réel
+Ph.4 — S12–S13 Déploiement Docker, Plateforme en Recette
+Mise en deuxième cycle réel, service + deux prononcée
+service / tableaux de bord, cycles bouclés + par le comité
+Sprint 4 formation, documentation pilote
+documentation,
+sauvegarde/restaurati
+on testée
+Ph.5 — S14–S16 Rédaction du mémoire Mémoire final Soutenance
+Mémoire & (norme ENI), devant le jury
+soutenanc consolidation des ENI
+e benchmarks,
+préparation de
+soutenance
+
+PAGE 12
+3.3. Outils et environnements techniques
+La stack technique est imposée par ALTIORA (CDC §5) ; elle est reprise
+intégralement, complétée par l'outillage qualité recommandé en annexe du CDC :
+Catégorie Outil Justification
+Backend & API Python 3.10+, FastAPI Typage, performance, conception
+d'API REST modulaire (routes /
+services / accès aux données)
+Base de PostgreSQL 15+ Modélisation relationnelle
+données rigoureuse du cycle projet, séries
+temporelles d'indicateurs en
+append-only
+IA générative API Claude (Anthropic) + Génération assistée des plans et
+LangChain rapports, sorties structurées
+validées par schéma, questions de
+portefeuille sourcées
+Interface web React léger (arbitrage Portefeuille, cadre logique, saisies,
+Sprint 0) rapports, panneau conversationnel
+assistant
+Visualisation recharts, plotly ou Tableaux de bord portefeuille et
+équivalent projet (avancement, indicateurs,
+budget, risques)
+Conteneurisati Docker, docker-compose Déploiement reproductible,
+on disponibilité cible 99 %
+Versionnement Git — branches de Traçabilité, revue avant fusion
+fonctionnalités, commits
+conventionnels, pull
+requests
+Qualité & tests pytest, coverage.py, ruff, Couverture ≥ 70 %, tests
+pre-commit, Playwright d'intégration du cycle projet
+complet, parcours utilisateurs clés
+
+PAGE 13
+4. Architecture technique proposée
+Cette section répond spécifiquement au CDC §6 (architecture attendue), non traitée
+jusqu'ici dans le plan de travail, et engage le stagiaire sur les choix de conception
+structurants avant tout développement.
+4.1. Vue d'ensemble
+● Interface : application web (Direction / Chef de projet / Contributeur /
+Lecture) couvrant portefeuille, projet, cadre logique, saisies, rapports,
+évaluations, et un panneau conversationnel pour l'assistant ; portail client
+en lecture seule (P9, si atteint) ;
+● Backend : API FastAPI modulaire, un service découplé par module (P1
+à P6) ; un moteur de règles dédié pour la santé de projet et les alertes ;
+une couche IA (LangChain + Claude) isolée derrière des outils en lecture
+seule et des générateurs soumis à validation ;
+● Données : PostgreSQL, modèle du cycle projet (projet, WBS, jalons,
+cadre logique, indicateurs et séries de valeurs, évaluations,
+recommandations), journal d'audit séparé pour les données de suivi,
+stockage des rapports émis ;
+● Infrastructure : conteneurs Docker, reverse proxy HTTPS, secrets en
+variables d'environnement, sauvegardes quotidiennes automatisées avec
+test de restauration avant recette.
+
+PAGE 14
+4.2. Patterns de conception appliqués
+Pattern Application dans VINA
+Séparation en Routes / services / accès aux données strictement séparés
+couches + Repository ; l'accès à PostgreSQL passe exclusivement par la couche
+Repository, jamais directement depuis les routes.
+Séries temporelles Toute valeur d'indicateur corrigée crée un nouvel
+append-only enregistrement tracé — aucun écrasement silencieux,
+conformément au journal d'audit exigé.
+Moteur de règles Règles de santé (vert/orange/rouge) et d'alerte définies en
+déclaratif configuration versionnée, évaluées à chaque saisie et
+quotidiennement ; l'IA peut commenter une alerte, jamais
+en créer hors règles.
+Génération IA Contexte construit côté serveur à partir des seules
+encadrée données autorisées ; sorties structurées validées par
+schéma avant insertion dans les gabarits validés par la
+direction.
+Machines à états Rapports : brouillon généré → relu → validé → diffusé.
+Recommandations d'évaluation : ouverte → en cours →
+clôturée.
+Journalisation Logs applicatifs en JSON en production ; journal d'audit
+structurée distinct pour toute modification de donnée de suivi.
+
+PAGE 15
+4.3. Interfaces et API principales
+Le tableau ci-dessous reprend les endpoints indicatifs du CDC §6.3, qui serviront de
+base au dossier de conception (Sprint 1) :
+Ressource Endpoints principaux (indicatif)
+Portefeuille CRUD /projets — GET /portefeuille (santé consolidée) —
+GET /projets/{id}/sante (justification)
+Planification CRUD /projets/{id}/wbs, /jalons, /taches — POST
+/projets/{id}/plan/generer (assisté, brouillon)
+Suivi CRUD /projets/{id}/cadre-logique, /indicateurs — POST
+/indicateurs/{id}/valeurs — GET /projets/{id}/execution
+Rapports POST /projets/{id}/rapports/generer — POST
+/rapports/{id}/valider — POST /reunions/compte-rendu
+Évaluation CRUD /projets/{id}/evaluations (grilles OCDE-CAD) — CRUD
+/recommandations (+ suivi de statut)
+Assistant & alertes POST /assistant/question (lecture seule, permissions) —
+GET /alertes — POST /alertes/{id}/traiter
+Portail (P9) GET /portail/{token} (lecture seule, révocable)
+
+PAGE 16
+5. Organisation, gouvernance et équipe
+5.1. Organigramme fonctionnel proposé
+Le stage s'inscrit dans une gouvernance à trois niveaux, conforme au TDR §5.2 :
+Niveau Composition Rôle
+Direction & Dina Orientations stratégiques et
+comité pilote ANDRIAMAMPANDRY retours d'usage sur le portefeuille
+(CEO) + chefs de projet pilote
+utilisateurs — comité
+bimensuel
+Encadrement M. RANAIVOSOA Point de suivi hebdomadaire,
+professionnel Sandamampianina — validation des livrables de phase
+Expert IA & Prompt
+Engineering
+Encadrement [À COMPLÉTER : nom et Destinataire du rapport mensuel,
+académique grade] — ENI Madagascar validation académique du
+mémoire
+Exécution Michel Princy — stagiaire, Conception, développement et
+équipe Web mise en service de VINA, sous
+Rafanomezantsoa Joany supervision directe de l'encadreur
+— Stagiaire, équipe professionnel
+DevOps
+Schéma de circulation de l'information :
+Direction & Comité pilote ⇄ Encadreur professionnel ⇄ Stagiaire (équipe IA & Web
+& DevOps) ⇢ Encadreur académique ENI (rapport mensuel)
+
+PAGE 17
+5.2. Profil du stagiaire proposé
+La correspondance entre le profil requis par le TDR (§4.2–4.4) et le profil du
+stagiaire est présentée ci-dessous :
+Compétence requise (TDR) Profil du stagiaire
+Master Informatique, Master II en Génie Logiciel et Bases de
+spécialisation Génie logiciel / Données, ENI Fianarantsoa — double
+Systèmes d'information spécialisation développement web/mobile
+full-stack et support informatique (niveaux 1 à
+3)
+Python 3.10+, FastAPI, Formation en développement full-stack ; profil
+SQL/PostgreSQL, notions LLM confirmé sur ces briques lors du Sprint 0
+(API Claude, LangChain)
+Git, notions de Docker Dépôt personnel actif :
+github.com/MichelPrincy
+Sens de l'écoute utilisateurs, Expérience de gestion opérationnelle d'un
+autonomie, rigueur, éthique point de service (gérant du cybercafé Cyber
+Net Rapide), impliquant autonomie et sens du
+service client au quotidien
+Atouts appréciés : projets GitHub, [À COMPLÉTER : dépôts GitHub pertinents,
+certifications, expérience certifications suivies (Coursera,
+associative OpenClassrooms, Anthropic Academy…),
+expériences associatives ou stages
+précédents]
+
+PAGE 18
+6. Calendrier d'exécution et jalons
+Le calendrier contractuel est celui du tableau des livrables du TDR (§6). Les dates
+calendaires précises restent à fixer avec l'encadreur professionnel :
+Jalon Désignation Échéance Destinataire Validation
+J0 Rapport d'étonnement + Fin S2 ALTIORA Encadreur
+plan de travail détaillé (ce professionnel
+document)
+J1 Rapport d'avancement Fin M1 ALTIORA + Encadreurs pro.
+mensuel n°1 ENI et académique
+J2 Rapport d'avancement Fin M2 ALTIORA + Encadreurs pro.
+mensuel n°2 ENI et académique
+J3 Rapport d'avancement Fin M3 ALTIORA + Encadreurs pro.
+mensuel n°3 ENI et académique
+J4 Plateforme VINA Fin S13 ALTIORA Recette
+déployée + portefeuille encadreur +
+pilote sur deux cycles de comité pilote
+rapports (livrable
+technique principal)
+J5 Documentation (technique Fin S13 ALTIORA Encadreur
++ guide chef de projet) + professionnel
+gabarits + benchmarks
+J6 Mémoire de stage (norme Fin S15 ENI Encadreur
+ENI) académique
+J7 Soutenance orale S16 Jury ENI Jury de
+soutenance
+Les dates calendaires de début et de fin de stage restent à compléter et à reporter sur chaque
+échéance ci-dessus.
+
+PAGE 19
+7. Matrice des risques et plans d'atténuation
+Six risques majeurs, propres au contexte du projet VINA et de son pilote réel, ont été
+identifiés et évalués :
+Risque Prob. Grav. Criticité Plan Plan de Resp.
+identifié d'atténuation continuité
+(préventif) (correctif)
+Discipline de Élevée Élevée Très Rituel Relance Stagiaire,
+saisie élevée hebdomadaire individuelle encadreur
+insuffisante des dès le Sprint par pro.
+chefs de projet 2, rappels l'encadreur
+pilotes automatiques, professionnel,
+formation dès ajustement de
+le chargement la périodicité
+du pilote
+Dérive du Moyen Élevée Élevée Arbitrage Report en Encadreur
+périmètre (ajout ne MoSCoW COULD pro.
+hors MoSCoW) strict validé en HAVE ou hors
+Sprint 1 ; périmètre V1,
+demande hors sans impact
+périmètre sur le
+soumise à planning
+validation MUST HAVE
+écrite
+Précision de Moyen Élevée Élevée Jeu de 100 Renforcement Stagiaire
+l'assistant IA ne questions du contexte
+insuffisante (< annotées transmis au
+85 %) rejoué à modèle,
+chaque restriction
+évolution, temporaire du
+itération sur périmètre en
+les prompts cas d'échec
+RTFCE dès le persistant
+Sprint 3
+
+PAGE 20
+Dépassement Moyen Moyen Moyenn Suivi de la Limitation Stagiaire
+du budget de ne ne e consommation temporaire
+consommation par rapport et des
+de tokens API par question générations
+dès le Sprint non
+0, plafond prioritaires
+mensuel jusqu'à
+alerté ajustement du
+plafond
+Indisponibilité Moyen Moyen Moyenn Points Recours à [À
+ponctuelle de ne ne e hebdomadaire l'encadreur COMPLÉTE
+l'encadreur s planifiés à académique R]
+professionnel l'avance, ENI ou à un
+(missions documentatio point de
+clients) n continue contact
+permettant ALTIORA de
+l'autonomie du secours
+stagiaire
+Écart entre le Moyen Élevée Élevée Validation du Ajustement Stagiaire,
+modèle du cycle ne dossier de itératif du comité pilote
+projet et les conception en modèle de
+besoins réels comité pilote données au
+des chefs de avant tout Sprint 2,
+projet pilotes développeme avant
+nt (fin Sprint chargement
+1) définitif du
+pilote
+Le point de contact ALTIORA de secours pour le risque d'indisponibilité de l'encadreur professionnel
+reste à désigner avec la direction.
+
+PAGE 21
+68. Plan d'assurance qualité
+8.1. Référentiels appliqués
+● PEP 8 et docstrings systématiques sur l'ensemble du code Python ;
+● normes de rédaction de mémoire ENI Madagascar pour le livrable
+académique ;
+● norme interne de prompting RTFCE (Rôle, Tâche, Format, Contexte,
+Exemples) pour tous les prompts, versionnés et externalisés.
+8.2. Processus de contrôle qualité
+● Revues de code : chaque branche de fonctionnalité fait l'objet d'une pull
+request revue avant fusion ;
+● Tests automatisés : suite pytest (unitaires) et test d'intégration du cycle
+projet complet (création → plan → saisies → rapport → évaluation),
+rejoués à chaque évolution ;
+● Jeux d'évaluation : le jeu de 100 questions de portefeuille annotées et le
+jeu de 15 scénarios de dérive sont rejoués à chaque évolution de
+l'assistant et des règles d'alerte ;
+● Recette : validation du socle par le comité pilote (fin Sprint 2), puis
+recette finale par l'encadreur professionnel et le comité pilote (fin Sprint 4),
+selon les critères d'acceptance du CDC §8 ;
+● Journal d'audit : toute correction d'une valeur d'indicateur reste tracée
+(séries en append-only, jamais d'écrasement silencieux).
+
+PAGE 22
+8.3. Indicateurs de qualité et engagements non fonctionnels
+Ce tableau consolide l'ensemble des cibles chiffrées dispersées dans le CDC (§4,
+besoins non fonctionnels), afin d'en faire un engagement unique et vérifiable en
+recette :
+Domaine Indicateur Cible
+Fidélité des rapports Valeurs chiffrées tracées vers leurs 100 %
+enregistrements sources
+Fidélité des rapports Génération d'un rapport complet / < 60 s / < 30 min
+finalisation humaine
+Fiabilité de l'assistant Précision sur le jeu de 100 questions > 85 %
+annotées
+Fiabilité de l'assistant Refus corrects hors permissions > 95 %
+Fiabilité de l'assistant Latence de réponse < 3 s
+Pertinence des Détection des dérives du jeu de 100 %
+alertes scénarios
+Pertinence des Taux de fausses alertes sur le pilote < 10 %
+alertes
+Performance Chargement des pages/vues < 1 s
+portefeuille (50 projets, 5 000 tâches)
+Disponibilité Uptime en recette, sauvegardes ≥ 99 %
+quotidiennes testées
+Maintenabilité Couverture de tests ≥ 70 %
+(pytest/coverage.py)
+Coûts Suivi des tokens API par rapport et par Plafond mensuel
+question alerté [À
+COMPLÉTER]
+Adoption pilote Portefeuille 2026 chargé / cycles de Fin S8 / 2 cycles
+rapports réels bouclés avant recette
+
+PAGE 23
+8.4. Gestion des non-conformités
+Tout chiffre inexact figurant dans un rapport généré est classé Bloquant, selon le
+modèle de rapport de bug du CDC (annexe 9.4 : identifiant BUG-AAAA-NNN,
+module, sévérité, étapes de reproduction, résultat observé/attendu, environnement).
+Aucune correction n'est diffusée sans validation humaine explicite, et chaque
+correction est tracée dans le journal d'audit.
+8.5. Jeux de données et environnement de test
+Conformément au CDC §9.1 et §9.3, la recette s'appuiera sur :
+● le portefeuille pilote réel de la promotion 2026 (FORMA-IA, TALENTA,
+ANDRY, EPREST ONLINE, ALTIORA CONNECT, ALTIORA STUDIO),
+avec TDR, jalons S1–S16 et livrables déjà définis ;
+● un jeu synthétique de 10 projets fictifs variés (avance, retard,
+dépassement) avec 3 ans d'historique simulé, pour éprouver les règles de
+santé et d'alerte hors du pilote réel ;
+● un jeu de 100 questions de portefeuille annotées, incluant 20
+questions-pièges (hors permissions, données inexistantes, périodes
+ambiguës) pour mesurer les refus corrects ;
+● un jeu de 15 scénarios de dérive (jalon glissé, indicateur sous
+trajectoire, budget anormal, saisie manquante) devant tous déclencher
+l'alerte attendue.
+Environnement de développement recommandé : Ubuntu 22.04+ ou Windows 11 +
+WSL2, VS Code (extensions Python, Docker, GitLens), Python 3.10+ (venv ou
+poetry), Node.js 20+ si interface React, PostgreSQL 15+, Docker Engine +
+docker-compose.
+
+PAGE 24
+9. Sécurité et confidentialité
+Cette section consolide les exigences de sécurité du CDC (§4 et §5), traitées
+jusqu'ici de façon dispersée, en un engagement explicite du stagiaire.
+Exigence CDC Engagement
+Authentification et rôles Cinq rôles implémentés dès le Sprint 2 : Direction,
+Chef de projet, Contributeur, Lecture, Client-portail —
+permissions vérifiées à chaque endpoint.
+Permissions par projet Cloisonnement strict : un utilisateur n'accède qu'aux
+projets pour lesquels un rôle lui est explicitement
+attribué, y compris via l'assistant IA.
+Chiffrement des échanges TLS systématique sur le reverse proxy en production,
+dès le déploiement Docker du Sprint 4.
+Gestion des secrets Clés API et identifiants de base de données
+exclusivement en variables d'environnement, jamais
+commités dans le dépôt Git.
+Journal d'audit Journal séparé de toute modification de donnée de
+suivi (valeurs d'indicateurs), conforme au pattern
+append-only décrit en section 4.2.
+Confidentialité des Accord de confidentialité signé par le stagiaire avant
+missions clients intégration de toute donnée de mission client au
+portefeuille pilote ; cloisonnement des permissions
+par projet.
+Portail client (P9) Liens d'accès révocables à tout moment par la
+direction, si ce module SHOULD HAVE est atteint.
+
+PAGE 25
+10. Conduite du changement et appropriation
+10.1. Diagnostic des impacts
+VINA introduit un changement de pratique principal pour les utilisateurs pilotes : le
+passage de fichiers de suivi dispersés à un rituel de saisie hebdomadaire centralisé,
+condition de la valeur des rapports générés par l'IA.
+10.2. Plan de communication
+Public cible Message clé Canal Fréquence
+Direction Avancement du stage, Comité pilote Bimensuelle
+ALTIORA santé du portefeuille
+pilote, arbitrages
+nécessaires
+Chefs de projet Rituel de saisie, Formation, guide Hebdomadair
+pilotes nouveautés de la utilisateur, comité e (saisie) /
+(promotion 2026) plateforme, bénéfices pilote bimensuelle
+attendus (comité)
+Encadreur Avancement du stage au Rapport mensuel Mensuelle
+académique ENI regard des objectifs rédigé dans VINA
+SMART du TDR
+10.3. Programme de formation
+Un guide chef de projet est livré fin S13, accompagné d'une session de prise en
+main lors du déploiement (Sprint 4), couvrant la saisie périodique, la lecture des
+tableaux de bord et l'interrogation de l'assistant en langage naturel.
+10.4. Accompagnement
+Le point hebdomadaire avec l'encadreur professionnel et le comité pilote bimensuel
+constituent le double dispositif de remontée des difficultés d'usage pendant toute la
+durée du stage.
+
+PAGE 26
+● Hotline : disponibilité de l'encadreur professionnel et du stagiaire
+pendant la phase de recette (S12–S13) ;
+● Documentation : guide utilisateur complet, FAQ et base de
+connaissances en ligne ;
+● Sondages : enquête de satisfaction auprès des utilisateurs pilotes après
+le premier cycle de rapports.
+11. Transfert de compétences et pérennité
+Le stage se conclut par la mise en service de VINA ; la pérennité de l'outil au-delà du
+stage repose sur :
+● une documentation technique complète et un guide chef de projet, livrés
+fin S13 ;
+● un code entièrement versionné (Git, commits conventionnels, pull
+requests documentées), permettant une reprise par l'équipe ALTIORA ;
+● des règles de santé et d'alerte en configuration versionnée et
+documentée, revues par la direction, pour une évolution sans dépendance
+à une personne unique ;
+● des prompts RTFCE externalisés et versionnés, réutilisables et
+ajustables sans intervention sur le code.
+Modalités de suivi ou de maintenance après la fin du stage à compléter avec la direction ALTIORA (le
+TDR §5.4 prévoit une rémunération possible pour des tâches hors périmètre du stage, si les
+compétences sont démontrées).
+12. Engagements éthiques et responsabilité
+Conformément au TDR (§1.4, domaine « Éthique de l'IA ») et au CDC, le stagiaire
+s'engage sur les principes suivants, non négociables :
+● l'IA propose, l'humain décide : aucun document sortant (rapport, compte
+rendu, évaluation) n'est diffusé sans validation humaine explicite ;
+● aucune évaluation automatique de la performance individuelle des
+personnes — la santé calculée par VINA concerne exclusivement les
+projets ;
+
+PAGE 27
+● traçabilité complète : journal d'audit séparé pour toute modification de
+donnée de suivi ;
+● confidentialité : accord de confidentialité signé pour les données des
+missions clients intégrées au pilote, cloisonnement strict des permissions
+par projet, liens de portail client révocables ;
+● sobriété : suivi de la consommation de tokens par rapport et par
+question, avec plafond mensuel alerté.
+13. Valeur ajoutée et différenciateurs
+Le stagiaire apporte au projet les atouts suivants :
+● une double spécialisation développement full-stack web/mobile et
+support informatique (niveaux 1 à 3), directement utile à la fois pour
+construire VINA et pour former et dépanner les chefs de projet pilotes ;
+● une expérience de gestion opérationnelle concrète comme gérant du
+cybercafé Cyber Net Rapide, gage d'autonomie et de sens du service
+dans un contexte de contraintes réelles ;
+● un dépôt de projets personnels actif (github.com/MichelPrincy),
+démontrant une pratique régulière du développement en dehors du cadre
+académique ;
+● une adhésion complète au cadre éthique du projet : l'IA comme
+assistant, jamais comme décideur.
+À compléter : dépôts GitHub spécifiques à mettre en avant, certifications suivies (Coursera,
+OpenClassrooms, Anthropic Academy…) et expériences associatives ou stages précédents,
+conformément aux atouts appréciés du TDR §4.4.
+
+PAGE 28
+14. Correspondance avec la grille d'évaluation du stage
+Afin de faciliter la lecture de cette offre par l'encadreur professionnel et le jury, le
+tableau suivant relie chaque critère de la grille d'évaluation du TDR (§7) aux sections
+de ce document qui y répondent directement.
+Critère TDR Poids Sections de l'offre concernées
+Qualité du livrable technique 35 % Sections 2 à 9 (périmètre,
+(plateforme, assistant IA, pilote méthodologie, architecture,
+réel) organisation, calendrier, risques,
+PAQ, sécurité)
+Qualité du mémoire 30 % Sections 3.2 et 11 (méthodologie,
+académique transfert de compétences) posent les
+bases du récit du mémoire ; rédaction
+en phase 5 (S14–S15)
+Soutenance orale 20 % Section 13 (valeur ajoutée) et
+benchmarks consolidés en section
+8.3, réutilisés comme support de
+soutenance
+Comportement professionnel 15 % Sections 5.1 (gouvernance), 10
+(assiduité, autonomie, écoute, (conduite du changement) et 12
+éthique) (engagements éthiques)
+
+PAGE 29
+15. Validation de l'offre technique et signatures
+Le présent document constitue le rapport d'étonnement et le plan de travail détaillé
+proposés pour la réalisation du stage « VINA » au sein d'ALTIORA.
+Fait à : Antananarivo Le : 17 Juillet 2026
+Partie Nom et qualité Date Signature
+Étudiant Michel Princy
+RAKOTOARISOA Tahina
+Fenohasoavana
+Rafanomezantsoa Joany
+Encadreur M. RANAIVOSOA
+professionnel Sandamampianina — Expert
+ALTIORA IA & Prompt Engineering
+Encadreur [À COMPLÉTER : nom, grade]
+académique ENI
+Direction Dina ANDRIAMAMPANDRY
+ALTIORA — CEO — Cachet + signature
+16. Annexes
+● Annexe A — TDR et CDC du stage VINA (documents de référence joints)
+● Annexe B — CV du stagiaire [À COMPLÉTER : à joindre]
+● Annexe C — Extraits de projets GitHub pertinents [À COMPLÉTER : à
+sélectionner et joindre]
+● Annexe D — Attestations et certifications [À COMPLÉTER : à joindre si
+disponibles]
+● Annexe E — Environnement de développement recommandé : Ubuntu
+22.04+ ou Windows 11 + WSL2, VS Code, Python 3.10+ (venv/poetry),
+Node.js 20+, PostgreSQL 15+, Docker Engine + docker-compose
+
+PAGE 30
+● Annexe F — Modèle de rapport de bug (CDC §9.4) : identifiant
+BUG-AAAA-NNN, module, sévérité, étapes de reproduction, résultat
+observé/attendu, environnement, pièces jointes
+17. Check-list de revue finale avant remise
+Critère Vérifié
+Conformité formelle : respect du format imposé par ALTIORA/ENI ☐
+Chaque exigence MUST HAVE du CDC est traitée et référencée ☐
+(section 2)
+L'architecture proposée (section 4) est cohérente avec la stack ☐
+imposée
+Les engagements de sécurité (section 9) sont couverts ☐
+Clarté et lisibilité : structure logique, titres clairs ☐
+Engagements mesurables : jalons, indicateurs qualité et critères ☐
+d'acceptance quantifiés
+Toutes les informations [À COMPLÉTER] ont été renseignées avant ☐
+impression
+Relecture orthographique et grammaticale effectuée ☐
+Annexes complètes et à jour ☐
+Signatures et cachets recueillis ☐
+Respect du délai de remise fixé par l'encadreur professionnel ☐
